@@ -106,6 +106,11 @@ class KeybindType:
         self._disable()
         self.is_enabled = False
 
+    def reset(self) -> None:
+        """Reset the keybind back to its default key."""
+        # Unconditionally reset it - even if not rebindable
+        self.key = self.default_key
+
     # These three functions should get replaced by the keybind implementation
     # The initialization script should make sure to load it before any mods, to make sure they don't
     # end up with references to these functions
